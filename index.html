@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A marketing workshop by Lance Carroll. Use an agent to analyze feedback, simulate readers and shortlist subject lines for a live test.">
+  <title>Test Marketing Messages with AI Agents · Lance Carroll</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-i.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans.woff2" crossorigin>
+  <link rel="stylesheet" href="workshop.css">
+  <script src="personas.js" defer></script>
+  <script src="workshop.js" defer></script>
+</head>
+<body>
+<div class="folio">
+  <header>
+    <button type="button" class="byline plain" data-action="home" aria-label="Test Marketing Messages with AI Agents, opening slide">
+      <img src="mark.svg" width="32" height="28" alt=""><span id="identity">Lance Carroll</span>
+    </button>
+    <nav aria-label="Marketing workshop tools">
+      <button type="button" class="plain" data-action="contents" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg>Contents</button>
+      <button type="button" class="plain" data-action="instructor" aria-haspopup="dialog">Instructor</button>
+      <button type="button" class="outline" data-action="kit"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="11" height="12" rx="1"/><path d="M3 14H2V2h11v1"/></svg>Prompt kit</button>
+    </nav>
+  </header>
+  <main id="page" tabindex="-1"></main>
+  <footer>
+    <div id="progress"><span id="counter" class="mono"></span><div id="track" role="group" aria-label="Jump to slide"></div></div>
+    <div class="controls"><button type="button" id="back" class="plain" data-action="previous">Back</button><button type="button" class="primary" id="forward" data-action="next">Start workshop</button></div>
+  </footer>
+</div>
+<dialog id="drawer" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to use this workshop.</noscript>
+</body>
+</html>
