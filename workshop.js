@@ -65,8 +65,8 @@ function download(name,text){
 }
 function draw(stay=false){
   const [,name,render,next]=pages[at];
-  document.title=at===0?'Test Marketing Messages with AI Agents · Lance Carroll':name+' · Messaging lab';
-  el('identity').textContent=at===0?'Lance Carroll':'Messaging lab';
+  document.title=at===0?'Test Marketing Messages with AI Agents · Lance Carroll':name+' · Lance Carroll';
+  el('identity').textContent='Lance Carroll';
   el('counter').innerHTML=`<strong>${pad(at+1)}</strong> / ${pages.length}`;
   el('track').innerHTML=pages.map(([group,title],j)=>btn('go:'+j,'','tick'+(j<at?' past':'')+(j>0&&pages[j-1][0]!==group?' divide':''),`title="${safe(title)}" aria-label="Slide ${j+1}, ${safe(title)}" ${j===at?'aria-current="step"':''}`)).join('');
   el('back').hidden=at===0;
@@ -113,7 +113,7 @@ const pages=[
  lead('You lead a newsletter for fundraisers. Each year you email subscribers a free report on why donors give again.')+`<p>Your team wants people to click the report link. A subject line can earn attention and still attract few clicks.</p>`+note('Your measure','Unique recipients who click the report link ÷ delivered emails.'),
  note('1 · Build once','Set up a reusable agent that turns subscriber comments into reader profiles and tests each draft against them.')+note('2 · Check its judgment','Replay last year’s campaign with results hidden. Audit a flawed recommendation.')+note('3 · Apply it','Select two new subject lines for a live test and save your brief.')+fine('All campaign data is fictional. Follow the prepared examples here or build along in ChatGPT with workspace agent access.'))),'Build the agent'],
 ['Setup','Build the agent',()=>line('ChatGPT on the web','Create a Marketing Message Evaluator.',split(
- note('1 · Open the builder','In ChatGPT, open Explore → Agents → Create. Choose Create agent if prompted. Paste the build instructions and review the configuration.')+note('2 · Set the boundaries','Enable file reading and data analysis for CSV output. Keep access private while testing. Leave sending, web search and scheduling off.')+note('3 · Keep the rules reusable','Save the review method in the agent. Supply the specific campaign and its goal each time you run it. Leave the builder open for Preview.'),
+ note('1 · Open the builder','Open Agents in the ChatGPT sidebar or via Explore → Agents. Select Create, then Create agent if prompted. Paste the build instructions and review the configuration.')+note('2 · Set the boundaries','Enable file reading and data analysis for CSV output. Keep access private while testing. Leave sending, web search and scheduling off.')+note('3 · Keep the rules reusable','Save the review method in the agent. Supply the specific campaign and its goal each time you run it. Leave the builder open for Preview.'),
  label('Build instructions')+code('build')+actions(copy('build','Copy build instructions'))+fine('Workspace settings determine available tools. If Agents is unavailable, use the sample outputs in the next steps.'))),'Preview a campaign'],
 ['Rehearsal','Run a preview',()=>line('Last year’s campaign','Test the agent before you trust it.',split(
  note('1 · Supply only the inputs','Download both files. Add them in the builder for this preview. One contains four subscriber comments collected before the send. The other contains the original two subject lines.')+actions(file('research'),file('archive'))+note('2 · Run the rehearsal','Select Preview and send the request opposite. Keep the resulting file and prediction. The outcome stays outside the agent.')+details('Try a missing metric',`<p>In a separate preview, send this test. The agent should ask for a metric before choosing. If it guesses, strengthen the stop rule and retest.</p>${actions(copy('check','Copy test request'))}`),
@@ -153,16 +153,29 @@ function audit(){
 function reuse(){
  return line('Team setup','Make the correction stick.',split(
  note('1 · Rerun the review','In Preview, give the agent the flawed report and ask it to audit the reasoning. Confirm it removes the paywall claim, merges duplicate profiles and compares clicks.')+actions(copy('bad','Copy flawed report'),btn('audit','Copy audit request','outline'))+note('2 · Check a second case','Run the missing-metric test in a separate preview. If the agent still chooses a winner, revise its instructions and retry.')+actions(btn('check','Copy missing-metric test','outline')),
- note('3 · Prepare for reuse','Remove rehearsal files. Use approved, anonymized sources for each new run. Test again after changing the inputs. Select Create when the agent passes.')+note('4 · Set team access','Under Channels → ChatGPT, keep it private or choose the organization link for authorized colleagues. Verify their access to the source files. Assign a marketing owner to review changes.')+details('Your corrected brief',faults.map(x=>note(x.title,x.fix)).join(''))+fine('Only the campaign owner approves a send. The agent produces a shortlist.')))
+ note('3 · Prepare for reuse','Remove rehearsal files. Use approved, anonymized sources for each new run. Test again after changing the inputs. Select Create when the agent passes.')+note('4 · Set team access','Under Channels → ChatGPT, start with Private to me. An organization link allows anyone in the workspace with the link to use the agent. Check source permissions and assign an owner before sharing.')+details('Your corrected brief',faults.map(x=>note(x.title,x.fix)).join(''))+fine('Only the campaign owner approves a send. The agent produces a shortlist.')))
+}
+const angles=['why donors return','a quick team update','a visual summary','a change in donor behavior','a report release','donors’ own answers','a meeting takeaway','a report preview','why donors return','an update on repeat giving'];
+const similar={
+ AI:'Both lines promise to explain why donors return. Try A with C to compare an explanation with a visual summary.',
+ EH:'Both lines announce a report without a specific finding. Try E with G to compare an announcement with a practical use.',
+ BJ:'Both lines frame the email as an update. Try B with F to compare a general update with a question about donor responses.'
+};
+function feedback(){
+ if(picked.length!==2)return note('Your decision','Choose two lines that test different ideas. Select again to remove a choice. You can also practice here without running an agent.');
+ const key=picked.map(letter).sort().join('');
+ if(similar[key])return note('Similar ideas · '+key.split('').join(' and '),similar[key]+' Keep this pair if you want to test wording alone.');
+ const [a,b]=picked;
+ return note('Compare the appeal',letter(a)+' emphasizes '+angles[a]+'. '+letter(b)+' emphasizes '+angles[b]+'. Which difference might change who clicks? Consider what else varies between the lines.');
 }
 function practice(){
  return line('This year’s campaign','Pick two messages to test.',split(
- lead('The new donor report includes a survey, three findings and three charts. The goal is still report clicks.')+`<p>Give your evaluator drafts.csv and research.csv. Last year’s comments may be dated. Ask what might have changed.</p>`+actions(file('drafts'),file('research'))+actions(copy('batch','Copy new assignment'))+note('Your decision','Choose two lines that test different ideas. Select again to remove a choice. You can also practice here without running an agent.'),
+ lead('The new donor report includes a survey, three findings and three charts. The goal is still report clicks.')+`<p>Give your evaluator drafts.csv and research.csv. Last year’s comments may be dated. Ask what might have changed.</p>`+actions(file('drafts'),file('research'))+actions(copy('batch','Copy new assignment'))+'<div role="status">'+feedback()+'</div>',
  label(picked.length+' of 2 selected')+`<div class="shortlist">${nextLines.map((x,i)=>pick('pick',i,letter(i)+'　'+x,picked.includes(i)?i:-1,'choice')).join('')}</div>`))
 }
 function finish(){
  return line('Your test brief','What would this test tell you?',split(
- picked.map((j,i)=>note('Test '+letter(i)+' · Draft '+letter(j),nextLines[j])).join('')+note('Test design','Randomly split the audience. Hold sender, time and body constant. Compare unique report clicks per delivery. Use opens to investigate the result.')+fine('Report audit · '+score()+' of 3 correct on the first attempt. All three issues corrected.'),
+ picked.map((j,i)=>note('Test '+letter(i)+' · Draft '+letter(j),nextLines[j])).join('')+(similar[picked.map(letter).sort().join('')]?fine('These lines have similar appeals. Explain which wording difference you want to isolate or go back to change your pair.'):'')+note('Test design','Randomly split the audience. Hold sender, time and body constant. Compare unique report clicks per delivery. Use opens to investigate the result.')+fine('Report audit · '+score()+' of 3 correct on the first attempt. All three issues corrected.'),
  field('Which difference do you expect to affect clicks, and why?','plan',plan,3)+field('Cite a research row. What assumption still needs checking?','evidence',evidence,3,'R1, R2, R3 or R4')+actions(copy('save','Download test brief'))+fine('Save before reloading. The file includes your decisions, corrections and reusable instructions.')))
 }
 const guide=[

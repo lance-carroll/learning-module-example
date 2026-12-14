@@ -39,6 +39,16 @@ A correct forecast can rest on weak evidence. A well-reasoned decision to withho
 
 </details>
 
+## Design choices
+
+**Why four comments?** Each participant can read the entire source file and check every claim during a six-minute rehearsal. The comments support two plausible reading priorities. Four comments cannot tell us how common either priority is.
+
+**Why three errors?** Each calls for a different check. The paywall claim tests whether a source supports an inference. The duplicate profiles test whether the evidence is independent. The recommendation tests whether a metric answers the business question. A learner can pass one check and miss the next.
+
+**Why allow similar subject lines?** Comparing two ways to express the same idea can be useful when wording is the variable. The exercise flags several near-duplicates and asks learners to explain the distinction or select a stronger contrast. This feedback uses written rules for the ten practice drafts.
+
+**Why follow up after two weeks?** A team with a weekly production cycle has had two opportunities to try the workflow again. For teams that send less often, follow up after the next eligible campaign. Track whether a second opportunity occurred before interpreting a lack of reuse.
+
 ## How to assess learning
 
 **During the workshop**, the page records first attempts and requires learners to correct all three report errors. The facilitator then reviews the downloaded brief, awarding one point for each criterion.
@@ -59,6 +69,12 @@ This is a proposed evaluation plan. The site has no built-in analytics or centra
 All subscriber comments, campaign messages, and results are fictional. The rehearsal teaches how to check a forecast. It cannot establish the agent’s predictive accuracy.
 
 For a team pilot, use approved, anonymized feedback available before each campaign launched. Replay several past campaigns with outcomes withheld. Record the agent’s forecasts, abstentions, and the team’s usual choices against the same metric. Compare them before deciding where the agent is useful. Keep final approval and live audience testing with the campaign owner.
+
+## Development and product references
+
+Lance Carroll developed this workshop with ChatGPT and Codex. ChatGPT assisted with lesson design, example generation, and critique. Codex assisted with implementation, testing, and publication. The prepared examples are scripted so every learner can inspect the same errors.
+
+See OpenAI’s [workspace agent setup guide](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business) for the builder, Preview, and sharing controls. Confirm available tools and permissions in the teaching workspace before a live session.
 
 ## Run locally
 
